@@ -1,0 +1,4 @@
+Aktív példány: dpg-dcjto22fngtc73f264dg-a
+Teljesített karbantartások: 1
+Utolsó futás: 20261220134416-083c4f [completed] ok: Tervezett karbantartás ideje elérkezett (2026-12-20T13:42:44+00:00).
+  kész lépések: preflight, enable_read_only, final_backup, verify_backup_locally, delete_old_instance, create_new_instance, wait_new_available, restore_to_new, switch_backend, post_verify, finish

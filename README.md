@@ -326,9 +326,36 @@ lépéseket kihagyja.
 
 ### 3.7. A teljes felhős cserepróba
 
-A cserepróba naplója és eredménye (titkoktól megtisztítva): [`docs/proof/`](docs/proof/).
+A cserepróba **2026-12-20-án, 13:44 és 13:49 UTC között** futott le sikeresen, valódi Render
+erőforrásokon. Ugyanennek a futásnak a naplója igazolja az időzített, aszinkron
+állapotellenőrzést, a mentést, a helyi próbavisszaállítást, a visszaállítást és az átállást.
 
-> **TODO:** a próba futtatása után ide kerül a napló és a `status` kimenete.
+- Napló: [`docs/proof/csereproba_2026-12-20.log`](docs/proof/csereproba_2026-12-20.log)
+- A `python -m maintenance status` kimenete:
+  [`docs/proof/csereproba_status.txt`](docs/proof/csereproba_status.txt)
+
+A napló nem tartalmaz titkot (jelszót, kapcsolati címet vagy API-kulcsot), csak a szolgáltatói
+azonosítókat.
+
+| Idő (UTC) | Esemény | Naplósor |
+|---|---|---|
+| 13:40, 13:42 | időzített ellenőrzés: `available`, lejárat 2027-01-19 → **nincs teendő** | 12, 15 |
+| 13:44:16 | ellenőrzés: a `MAINTENANCE_AT` (13:42:44) elérkezett → **csere indul** (run `20261220134416-083c4f`) | 18–19 |
+| 13:44:17 | preflight: 1 aktív ingyenes példány → egypéldányos útvonal; új példány: free, frankfurt, 16 | 21–22 |
+| 13:44–13:45 | `READ_ONLY=true`, újratelepítés megvárva, írástiltás érvényben | 24–35 |
+| 13:45:43 | végső mentés (45 sor), **helyi próbavisszaállítás ellenőrizve** | 36–42 |
+| 13:45:44 | régi példány (`dpg-dcjsf7u1egvs73co40bg-a`) törölve, törlés ellenőrizve | 43–46 |
+| 13:45:46 | új példány létrehozva: `dpg-dcjto22fngtc73f264dg-a` | 47–49 |
+| 13:47:13 | az új példány `available` | 50–60 |
+| 13:47:16 | **visszaállítás és ellenőrzés** az új példányon: tartalom, kapcsolatok, szabály, azonosítóképzés | 61–64 |
+| 13:47–13:48 | `DATABASE_URL` átállítva, újratelepítés megvárva | 65–76 |
+| 13:48:34 | utóellenőrzés: 2 csoport és az elszámolások egyeznek a mentéssel, `POST` → 503, próbaírás id=2 | 77–79 |
+| 13:48–13:49 | új aktív példány rögzítve, majd `READ_ONLY=false`, újratelepítés | 80–89 |
+| 13:49:47 | **CSERE SIKERES** | 90 |
+| 13:50:15 | következő időzített ellenőrzés az új példányon: „ez a karbantartás már teljesült”, **nincs ismételt csere** | 94 |
+
+A csere alatt esedékes két ellenőrzést (13:46, 13:48) az ütemező szándékosan kihagyta
+(`max_instances=1`), így egyszerre csak egy futás volt. Ezt a 54. és a 74. naplósor mutatja.
 
 A próba menete:
 1. `.env`-ben `MAINTENANCE_AT` = néhány perccel későbbi UTC időpont, valamint
