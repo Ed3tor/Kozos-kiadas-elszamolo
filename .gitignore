@@ -1,0 +1,18 @@
+# Titkok és helyi beállítások
+.env
+.streamlit/secrets.toml
+frontend/.streamlit/secrets.toml
+
+# Virtuális környezet, gyorsítótárak
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Helyi adatok, futási állapot, naplók, mentések
+*.db
+maintenance_state/
+logs/
+backups/
+!docs/proof/*.json

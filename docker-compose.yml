@@ -1,0 +1,46 @@
+# Helyi, reprodukálható környezet (9.4 bővítés):
+#   docker compose up -d --build      → db + backend + frontend (http://localhost:8501)
+#   docker compose down               → leállítás (az adatok a 'dbdata' kötetben megmaradnak)
+#   docker compose down -v            → leállítás és az adatok törlése
+# A 'verifydb' a karbantartó helyi próbavisszaállításához kell (VERIFY_DATABASE_URL).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kozos_kassza
+    ports: ["5433:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+
+  verifydb:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kk_verify
+    ports: ["5434:5432"]
+
+  backend:
+    build: .
+    command: sh -c "python -m scripts.init_db && uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/kozos_kassza
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  frontend:
+    build: .
+    command: streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports: ["8501:8501"]
+    depends_on: [backend]
+
+volumes:
+  dbdata:

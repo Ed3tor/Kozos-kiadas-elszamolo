@@ -1,0 +1,25 @@
+{
+  "_comment": "Fiktív mintaadatok a bemutatókörnyezethez. Valós személyes adatot nem tartalmaz.",
+  "groups": [
+    {
+      "name": "Kossuth utcai albérlet",
+      "members": ["Anna", "Bence", "Csilla", "Dani"],
+      "expenses": [
+        {"payer": "Anna", "description": "Decemberi albérleti díj", "category": "lakhatás", "amount_huf": 240000, "split_mode": "equal", "participants": {"Anna": null, "Bence": null, "Csilla": null, "Dani": null}, "spent_on": "2026-12-01"},
+        {"payer": "Bence", "description": "Villanyszámla", "category": "rezsi", "amount_huf": 18750, "split_mode": "equal", "participants": {"Anna": null, "Bence": null, "Csilla": null, "Dani": null}, "spent_on": "2026-12-05"},
+        {"payer": "Csilla", "description": "Pizza (szeletek szerint)", "category": "étel", "amount_huf": 12000, "split_mode": "shares", "participants": {"Anna": 2, "Bence": 4, "Csilla": 2, "Dani": 4}, "spent_on": "2026-12-08"},
+        {"payer": "Dani", "description": "Nagybevásárlás", "category": "étel", "amount_huf": 31400, "split_mode": "exact", "participants": {"Anna": 6400, "Bence": 9000, "Csilla": 7000, "Dani": 9000}, "spent_on": "2026-12-10"},
+        {"payer": "Anna", "description": "Netflix", "category": "szórakozás", "amount_huf": 4990, "split_mode": "equal", "participants": {"Anna": null, "Bence": null, "Csilla": null}, "spent_on": "2026-12-12"}
+      ]
+    },
+    {
+      "name": "Balatoni hétvége",
+      "members": ["Eszter", "Feri", "Gábor"],
+      "expenses": [
+        {"payer": "Eszter", "description": "Szállás 2 éj", "category": "lakhatás", "amount_huf": 90000, "split_mode": "equal", "participants": {"Eszter": null, "Feri": null, "Gábor": null}, "spent_on": "2026-08-14"},
+        {"payer": "Feri", "description": "Benzin", "category": "közlekedés", "amount_huf": 20000, "split_mode": "equal", "participants": {"Eszter": null, "Feri": null, "Gábor": null}, "spent_on": "2026-08-14"},
+        {"payer": "Gábor", "description": "Vacsora", "category": "étel", "amount_huf": 27500, "split_mode": "shares", "participants": {"Eszter": 1, "Feri": 2, "Gábor": 2}, "spent_on": "2026-08-15"}
+      ]
+    }
+  ]
+}
