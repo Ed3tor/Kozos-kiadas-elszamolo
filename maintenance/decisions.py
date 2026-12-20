@@ -58,7 +58,9 @@ def decide_maintenance(
     reason = ""
     expires_at = parse_time(postgres.get("expiresAt"))
     if maintenance_at is not None and now >= maintenance_at:
-        key = f"{pg_id}:planned:{maintenance_at.isoformat()}"
+        # A tervezett karbantartás kulcsa nem tartalmazza a példányt: a csere után
+        # az új példányra ugyanez a (már teljesített) kérés nem indíthat újabb cserét.
+        key = f"planned:{maintenance_at.isoformat()}"
         reason = f"Tervezett karbantartás ideje elérkezett ({maintenance_at.isoformat()})."
     elif expires_at is not None and expires_at - now <= expiry_threshold:
         key = f"{pg_id}:expiry:{expires_at.isoformat()}"

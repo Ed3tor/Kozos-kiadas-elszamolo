@@ -56,7 +56,11 @@ def _client(handler) -> RenderClient:
         # ugyanez a karbantartás már teljesült → nem indul újra
         ({"id": "dpg-a", "status": "available", "expiresAt": None}, None,
          datetime(2026, 12, 20, 11, 0, tzinfo=timezone.utc),
-         ["dpg-a:planned:2026-12-20T11:00:00+00:00"], "none"),
+         ["planned:2026-12-20T11:00:00+00:00"], "none"),
+        # csere után az ÚJ példányon sem indítja újra ugyanazt a teljesített kérést
+        ({"id": "dpg-uj", "status": "available", "expiresAt": "2027-01-19T00:00:00Z"}, None,
+         datetime(2026, 12, 20, 11, 0, tzinfo=timezone.utc),
+         ["planned:2026-12-20T11:00:00+00:00"], "none"),
         # a példány nem 'available' → automatikusan nem cserél
         ({"id": "dpg-a", "status": "creating", "expiresAt": "2026-12-21T00:00:00Z"},
          None, None, [], "none"),

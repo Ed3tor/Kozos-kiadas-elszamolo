@@ -223,6 +223,7 @@ mezőbe: `BACKEND_URL = "https://<backend>.onrender.com"`.
 
 ```powershell
 python -m maintenance status                     # aktív példány, utolsó futás, lépések
+python -m maintenance owners                     # munkaterület-azonosító a RENDER_OWNER_ID-hez
 python -m maintenance check                      # egyszeri aszinkron ellenőrzés
 python -m maintenance scheduler                  # időzített ellenőrzés (CHECK_INTERVAL_MINUTES)
 python -m maintenance scheduler --allow-swap     # ...és szükség esetén csere (engedéllyel)

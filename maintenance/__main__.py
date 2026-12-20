@@ -3,6 +3,7 @@
 Parancsok (a projekt gyökeréből)::
 
     python -m maintenance status              # állapot és utolsó futás
+    python -m maintenance owners              # munkaterület-azonosítók (RENDER_OWNER_ID)
     python -m maintenance check               # egyszeri aszinkron állapotellenőrzés
     python -m maintenance scheduler           # időzített ellenőrzés (APScheduler)
     python -m maintenance swap --approve <dpg-id>          # kézi csere engedéllyel
@@ -186,6 +187,13 @@ def verify_backup_file(settings: MaintenanceSettings, path: str) -> int:
     return 1 if problems else 0
 
 
+async def show_owners(settings: MaintenanceSettings) -> None:
+    """A kulccsal elérhető munkaterületek azonosítója (a RENDER_OWNER_ID-hez)."""
+    async with make_client(settings) as client:
+        for owner in await client.list_owners():
+            print(f"{owner['id']}  {owner['name']}  ({owner['type']})")
+
+
 def show_status(settings: MaintenanceSettings) -> None:
     state = StateStore(settings.state_dir / "state.json").load()
     print(f"Aktív példány: {state.active_postgres_id or settings.initial_postgres_id}")
@@ -203,6 +211,7 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
+    sub.add_parser("owners")
     p_check = sub.add_parser("check")
     p_check.add_argument("--allow-swap", action="store_true")
     p_sched = sub.add_parser("scheduler")
@@ -225,6 +234,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.cmd == "status":
             show_status(settings)
+        elif args.cmd == "owners":
+            asyncio.run(show_owners(settings))
         elif args.cmd == "check":
             asyncio.run(check_once(settings, allow_swap=args.allow_swap))
         elif args.cmd == "scheduler":
