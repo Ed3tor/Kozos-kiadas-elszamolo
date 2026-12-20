@@ -67,7 +67,7 @@ def _largest_remainder(amount: int, weights: Mapping[int, int]) -> dict[int, int
         key=lambda mid: (-(amount * weights[mid] % total_weight), mid),
     )
     bonus = set(order[:remainder])
-    return {mid: base[mid] for mid in sorted(weights)}
+    return {mid: base[mid] + (1 if mid in bonus else 0) for mid in sorted(weights)}
 
 
 def compute_shares(
