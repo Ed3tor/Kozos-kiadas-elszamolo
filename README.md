@@ -368,16 +368,28 @@ szolgáltatással futtatja a `python -m pytest` parancsot.
 
 ### 4.1. Dokumentált hibafeltárás (CI sikertelen, majd javított futás)
 
-> **TODO:** a `ci-hibapróba` ágon (nincs a Renderhez kötve) elkészítendő.
-> - Hibás futás: `<link>`
-> - Javított futás: `<link>`
+A próba a [`ci-hibaproba`](https://github.com/Ed3tor/Kozos-kiadas-elszamolo/tree/ci-hibaproba)
+ágon készült. Ez az ág nincs a felhős telepítéshez kötve (a Render és a Streamlit Cloud csak a
+`main` ágat telepíti), így a hibás változat nem került a felhőben futó alkalmazásba.
 
-- **Tünet:** a `test_compute_shares_valid[1000-shares-...]` eset elbukik, elvárt `{1: 667, 2: 333}`,
-  kapott `{1: 666, 2: 333}`.
-- **Ok:** a `_largest_remainder` függvényből szándékosan kivett maradékkiosztás, emiatt a részek
-  összege 999 Ft lett 1000 helyett.
-- **Javítás:** a maradékkiosztás visszaállítása.
-- **Ellenőrzés:** a javított commit CI-futása zöld, minden teszt sikeres.
+| | Commit | CI-futás | Eredmény |
+|---|---|---|---|
+| Hibás változat | `f830275` | [50627133396](https://github.com/Ed3tor/Kozos-kiadas-elszamolo/actions/runs/50627133396) | ❌ 3 teszt elbukott, 34 sikeres |
+| Javított változat | `30af03b` | [50627265515](https://github.com/Ed3tor/Kozos-kiadas-elszamolo/actions/runs/50627265515) | ✅ 37 teszt sikeres |
+
+- **Tünet:** három teszt bukott el.
+  - `test_compute_shares_valid[1000-equal-...]`: elvárt `{1: 334, 2: 333, 3: 333}`, kapott
+    `{1: 333, 2: 333, 3: 333}`.
+  - `test_compute_shares_valid[1000-shares-...]`: elvárt `{1: 667, 2: 333}`, kapott
+    `{1: 666, 2: 333}`.
+  - `test_backup_roundtrip_and_corruption`: a visszaállítás ellenőrzése jelezte, hogy a szabály
+    nem számolható újra („A kiadás részeinek összege nem egyezik az összeggel”).
+- **Ok:** a `core/rules.py` `_largest_remainder` függvényéből szándékosan kivett maradékkiosztás.
+  Emiatt az oszthatatlan forintok elvesztek, például 1000 Ft három főre 999 Ft lett.
+- **Javítás:** a maradék forintok kiosztásának visszaállítása (legnagyobb maradék módszere).
+  A javítás után a `core/` tartalma megegyezik a `main` ágéval.
+- **Ellenőrzés:** a javított commit CI-futása zöld, mind a 37 teszt sikeres. Tesztet nem
+  hagytunk ki, és a munkafolyamatot sem módosítottuk.
 
 ---
 
