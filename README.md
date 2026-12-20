@@ -143,10 +143,18 @@ python -m maintenance scheduler           # időzített állapotellenőrzés (cs
 A `start.py` a karbantartót **csak ellenőrző módban** indítja, adatbázis-cserét vagy törlést
 önmagában soha nem engedélyez.
 
-**Docker (9.4 bővítés):** `docker compose up -d --build` elindítja a Postgrest, a backendet és a
-frontendet (http://localhost:8501). Leállítás: `docker compose down`. Az adatok a `dbdata`
-kötetben megmaradnak (`down -v` törli őket). A `verifydb` szolgáltatás a karbantartó helyi
-próbavisszaállításához kell.
+**Docker (9.4 bővítés):**
+- **Indítás:** `docker compose up -d --build db backend frontend` elindítja a Postgrest, a
+  backendet (http://localhost:8000) és a frontendet (http://localhost:8501). A backend induláskor
+  létrehozza a táblákat, és üres adatbázisba betölti a mintaadatokat.
+- **Leállítás:** `docker compose down`. Az adatok a `dbdata` kötetben megmaradnak; a
+  `docker compose down -v` a kötetet is törli.
+- **`verifydb`:** külön szolgáltatás, a karbantartó helyi próbavisszaállításához kell
+  (`docker compose up -d verifydb`).
+
+A konténerek kapcsolata: a backend a `db` szolgáltatásnévvel éri el a Postgrest, a frontend pedig
+`http://backend:8000` címen a backendet. A beállítások a `docker-compose.yml` `environment`
+részében vannak.
 
 ### 2.3. Beállítások
 
@@ -463,4 +471,13 @@ A próba a [`ci-hibaproba`](https://github.com/Ed3tor/Kozos-kiadas-elszamolo/tre
   hivatalos dokumentációja.
 - **Adatok:** fiktív mintaadatok (`data/seed.json`).
 - **Választott bővítés:** **9.4 Docker-környezet** (`docker-compose.yml`, `Dockerfile`), amelynek
-  indítása és leállítása a 2.2. pontban szerepel.
+  indítása és leállítása a 2.2. pontban szerepel. **Ellenőrzés (2026-12-20):**
+  1. `docker compose up -d --build db backend frontend` után mindhárom konténer fut, a
+     `/health` válasza `database: true`, és a felület a konténeres backendtől kapja az adatokat.
+  2. Felvettünk egy új kiadást a `POST /groups/2/expenses` végponton.
+  3. `docker compose down`, majd újraindítás után a kiadás megmaradt. A backend naplója szerint
+     („Az adatbázis már tartalmaz adatot”) a mintaadatok nem töltődtek be újra.
+  4. A `docker compose down -v` a kötettel együtt mindent eltávolított.
+
+  A `verifydb` szolgáltatást a felhős cserepróba helyi próbavisszaállítása ténylegesen használta
+  (lásd 3.7).
