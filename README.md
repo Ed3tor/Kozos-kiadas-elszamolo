@@ -4,9 +4,9 @@ Multi paradigmás programozási nyelvek – Python-beadandó (2026/2027. I. fél
 
 | | |
 |---|---|
-| **Streamlit-felület** | `https://<IDE-JÖN>.streamlit.app` |
-| **FastAPI-backend (Render)** | `https://<IDE-JÖN>.onrender.com` (API-dokumentáció: `/docs`) |
-| **CI** | [GitHub Actions](../../actions) |
+| **Streamlit-felület** | https://kozos-kiadas-elszamolo.streamlit.app |
+| **FastAPI-backend (Render)** | https://kozos-kassza-api.onrender.com (API-dokumentáció: [`/docs`](https://kozos-kassza-api.onrender.com/docs)) |
+| **CI** | [GitHub Actions](https://github.com/Ed3tor/Kozos-kiadas-elszamolo/actions) |
 
 > Az ingyenes Render-szolgáltatás inaktivitás után leáll; az első kérés kb. 1 percig tarthat.
 
